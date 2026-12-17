@@ -371,6 +371,10 @@ The `opt` fields list the maximum known context at creation or logging, includin
     - [src/core/record.js](../src/core/record.js)
     - [src/core/stop-switcher.js](../src/core/stop-switcher.js)
 
+- `DUPLICATE_FUNCTION_ARGUMENT` - A function definition repeats an argument name.
+  - `opt` fields are `diagnosticCode`, `id`, `path`, and `duplicateArguments`.
+  - [src/core/function-def.js](../src/core/function-def.js)
+
 - `MISSING_FUNCTION_ARGUMENTS` - A user-defined function has no argument list.
   - `opt`: `diagnosticCode`, `id`, `path`.
   - Files:
@@ -390,11 +394,6 @@ The `opt` fields list the maximum known context at creation or logging, includin
 
 - `INVALID_PROCESS_EXPRESSION` - A process actor expression cannot be parsed.
   - `opt`: `diagnosticCode`, `expression`, `space`, `id`, `path`.
-  - Files:
-    - [src/core/process.js](../src/core/process.js)
-
-- `EMPTY_PROCESS_ACTORS` - A process has no actors.
-  - `opt`: `diagnosticCode`, `space`, `id`
   - Files:
     - [src/core/process.js](../src/core/process.js)
 
@@ -435,6 +434,10 @@ The `opt` fields list the maximum known context at creation or logging, includin
 ## 5. Platform integrity and references
 
 ### Namespaces and references
+
+- `INVALID_ASSIGNMENT_SWITCHER_CLASS` - A record assignment refers to an existing component of the wrong class.
+  - `opt` fields are `diagnosticCode`, `space`, `id`, `path`, `switcher`, and `actualClass`.
+  - [src/core/record.js](../src/core/record.js)
 
 - `MISSING_ASSIGNMENT_SWITCHER` - A record assignment refers to a Switcher that does not exist.
   - `opt`: `diagnosticCode`, `space`, `id`, `path`, `switcher`.
@@ -502,6 +505,10 @@ The `opt` fields list the maximum known context at creation or logging, includin
     - [src/container/main.js](../src/container/main.js)
 
 ### Unit consistency and terms
+
+- `UNIT_CHECKS_SKIPPED` - Unit consistency checks were skipped because `unitsCheck` is disabled.
+  - `opt`: `diagnosticCode`.
+  - Files: [src/builder/index.js](../src/builder/index.js).
 
 - `ODE_UNIT_MISMATCH` - An ODE and the processes affecting a species have incompatible units.
   - `opt`: `diagnosticCode`, `id`, `space`, `process`, `odeUnits`, `processUnits`.
@@ -638,3 +645,31 @@ The `opt` fields list the maximum known context at creation or logging, includin
   - `opt`: `diagnosticCode`, `space`, `format`, `events`.
   - Files:
     - [src/mrgsolve-export/namespace.js](../src/mrgsolve-export/namespace.js)
+
+## 7. Audit configuration structure
+
+Each schema violation produces a separate event, with the audit check identifier `audit-config-valid`.
+
+- `AUDIT_CHECK_INVALID_OPTIONS` - An audit check has invalid rule-specific options.
+  - `opt`: `diagnosticCode`, `auditCode`, `path`, `keyword`, `params` (for schema errors), `className` (when relevant).
+  - Files: [src/audit/A001.js](../src/audit/A001.js), [src/audit/A002.js](../src/audit/A002.js), [src/audit/A003.js](../src/audit/A003.js), [src/audit/A004.js](../src/audit/A004.js), [src/audit/A005.js](../src/audit/A005.js), [src/audit/A006.js](../src/audit/A006.js), [src/audit/A008.js](../src/audit/A008.js), [src/audit/A021.js](../src/audit/A021.js).
+
+- `AUDIT_CONFIG_INVALID_PROPERTY_TYPE` - An audit configuration value has a different type than required by the schema.
+  - `opt`: `diagnosticCode`, `checkId`, `path`, `keyword`, `params`.
+  - Files: [src/audit/validate-config.js](../src/audit/validate-config.js), [src/audit/run.js](../src/audit/run.js).
+
+- `AUDIT_CONFIG_INVALID_VALUE` - An audit configuration value violates another schema constraint.
+  - `opt`: `diagnosticCode`, `checkId`, `path`, `keyword`, `params`.
+  - Files: [src/audit/validate-config.js](../src/audit/validate-config.js), [src/audit/run.js](../src/audit/run.js).
+
+- `AUDIT_CONFIG_MISSING_PROPERTY` - A required audit configuration property is missing.
+  - `opt`: `diagnosticCode`, `checkId`, `path`, `keyword`, `params`.
+  - Files: [src/audit/validate-config.js](../src/audit/validate-config.js), [src/audit/run.js](../src/audit/run.js).
+
+- `AUDIT_CONFIG_UNKNOWN_CHECK` - P002 found an unregistered preflight or automatic audit rule. The audit logs the failure at the configured severity and continues with the registered rules.
+  - `opt.list` contains the `path` and `checkId` for each unregistered rule.
+  - [src/audit/P002.js](../src/audit/P002.js)
+
+- `AUDIT_CONFIG_UNKNOWN_PROPERTY` - An audit configuration contains a property forbidden by the schema.
+  - `opt`: `diagnosticCode`, `checkId`, `path`, `keyword`, `params`.
+  - Files: [src/audit/validate-config.js](../src/audit/validate-config.js), [src/audit/run.js](../src/audit/run.js).

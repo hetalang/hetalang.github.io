@@ -62,6 +62,8 @@ List of `heta build` options:
 | --log-path | string | `build.log` | Filepath where the log file should be saved. Path can be absolute or relative to the project directory. The name and extension do not change automatically with `--log-format`. |
 | --log-format | string | `text` | Log file format: `text` for formatted lines, or `json` for an array of events with `level`, `msg`, `levelNum`, and `opt` metadata when present. Console output remains text. |
 | -d, --declaration | string | `platform` | The filepath to declaration file (see below) without extension. The command will search the declaration file based on option trying a set of extensions: .json/.yml. |
+| --audit | boolean | | Run the experimental audit after a successful build and write `audit-report.md` in the project root. Use the built-in profile when no configuration file is specified. |
+| --audit-config | string | | Override the platform's `auditConfig` path. The file is read only with `--audit`. Relative paths are resolved from the project root. |
 | --log-level | string | `info` | Minimum log level for both console and log file, including CLI progress and compilation results. Possible values are: crit/error/warn/info/debug. |
 | --skip-updates | | | Do not check available new version in npm. |
 | -e, --export | \<string\> | | List of export formats to run separated by colon. It should be in single quotation. It can be list of format names or objects including settings for export. see more details in [export-formats](./export-formats.md). |
@@ -89,7 +91,7 @@ heta build y:/my-platform
 
 ## "heta init" command
 
-`heta init` creates template files for a QSP platform. Running the command without options will create template in current working directory. You can set another directory for creating template using optional path **[dir]** at the end of command line.
+`heta init` creates template files for a QSP platform in the current working directory or in **[dir]**. The template includes `audit.yml` for the experimental `heta build --audit` option.
 
 After running the command a developer should answer a series of questions about the initialized platform in prompt mode. To use the default settings without prompts use `--silent` option.
 
