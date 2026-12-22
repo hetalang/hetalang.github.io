@@ -47,11 +47,11 @@ jobs:
             docs
           sparse-checkout-cone-mode: false
 
-      - name: Checkout v0.12.x branch of hetalang/heta-compiler
+      - name: Checkout "main" branch of hetalang/heta-compiler
         uses: actions/checkout@v6
         with:
           repository: hetalang/heta-compiler
-          ref: v0.12.x
+          ref: main
           path: heta-compiler
           sparse-checkout: |
             docs
